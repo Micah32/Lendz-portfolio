@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV – Lendzondzo Malik Sharyl</title>
+  <style>
+    :root {
+      --primary: #ffffff;
+      --secondary: #ffffff;
+      --accent: #8fefa7;
+      --accent-gradient: linear-gradient(135deg, #307d3a 0%, #093619 100%);
+      --dark-bg: #0a0a0a;
+      --card-bg: #121212;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--dark-bg);
+      color: var(--secondary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 1200px;
+      max-width: 100%;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 25px;
+      margin: 0 auto;
+    }
+
+    /* Left Column */
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: visible;
+    }
+
+    /* Profile Section */
+    .profile-card {
+      text-align: center;
+      padding: 30px 25px;
+    }
+
+    .profile-picture-container {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 25px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .profile-picture {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .profile-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .profile-title {
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .profile-contact {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+    }
+
+    .contact-item i {
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .contact-details {
+      flex: 1;
+      text-align: left;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-value {
+      font-size: 13px;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Social Media */
+    .social-icons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--secondary);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .social-icon img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      filter: brightness(0) invert(1); /* Icônes en blanc */
+    }
+
+    .social-label {
+      font-size: 13px;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    /* Title Styling */
+    .title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--primary);
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 35px;
+      height: 3px;
+      background: var(--accent-gradient);
+      border-radius: 2px;
+    }
+
+    /* Lists */
+    ul {
+      list-style: none;
+    }
+
+    li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--secondary);
+      cursor: default;
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .tool-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tool-item img {
+      width: 35px;
+      height: 35px;
+      object-fit: contain;
+    }
+
+    .tool-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Education Items */
+    .education-item {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .education-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .education-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .education-details {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 5px;
+    }
+
+    .education-period {
+      display: inline-block;
+      padding: 5px 12px;
+      background: var(--accent-gradient);
+      color: white;
+      border-radius: 15px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* Languages */
+    .language-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .language-item:last-child {
+      border-bottom: none;
+    }
+
+    .language-name {
+      font-size: 14px;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .language-level {
+      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Right Column */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    /* Presentation */
+    .presentation-text {
+      font-size: 15px;
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    .presentation-text b {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Experience Cards */
+    .experience-item {
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .experience-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .experience-header {
+      margin-bottom: 15px;
+    }
+
+    .experience-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .experience-company {
+      font-size: 15px;
+      color: var(--secondary);
+      margin: 5px 0;
+    }
+
+    .experience-period {
+      display: inline-block;
+      padding: 6px 15px;
+      background: var(--accent-gradient);
+      color: white;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .container {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+      }
+      
+      .profile-picture-container {
+        width: 180px;
+        height: 180px;
+      }
+      
+      .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .social-icons {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 15px;
+      }
+      
+      .social-icons {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .profile-picture-container {
+        width: 160px;
+        height: 160px;
+      }
+      
+      .profile-name {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .social-icons {
+        grid-template-columns: 1fr;
+      }
+      
+      .card {
+        padding: 20px 15px;
+      }
+      
+      .profile-picture-container {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- LEFT COLUMN -->
+  <div class="left-column">
+    
+    <!-- Profile Section -->
+    <div class="card profile-card">
+      <div class="profile-picture-container">
+        <img src="malik.jpg" alt="Photo de Lendzondzo Malik Sharyl" class="profile-picture">
+      </div>
+      <div class="profile-name">Lendzondzo Malik Sharyl</div>
+      <div class="profile-title">Développeur Informatique</div>
+      
+      <div class="profile-contact">
+        <div class="contact-item">
+          <i class="fas fa-user"></i>
+          <div class="contact-details">
+            <div class="contact-label">Âge</div>
+            <div class="contact-value">21</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div class="contact-details">
+            <div class="contact-label">Email</div>
+            <div class="contact-value">malikrhyl@email.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div class="contact-details">
+            <div class="contact-label">Téléphone</div>
+            <div class="contact-value">+212 711-894039</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div class="contact-details">
+            <div class="contact-label">Localisation</div>
+            <div class="contact-value">Rabat, Maroc</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-globe"></i>
+          <div class="contact-details">
+            <div class="contact-label">Nationalité</div>
+            <div class="contact-value">Gabonaise</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Media -->
+    <div class="card">
+      <div class="title">Réseaux Sociaux</div>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/votre-profil" target="_blank" class="social-icon">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram">
+          <span class="social-label">Instagram</span>
+        </a>
+        <a href="https://www.linkedin.com/in/votre-profil" target="_blank" class="social-icon">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg" alt="LinkedIn">
+          <span class="social-label">LinkedIn</span>
+        </a>
+        <a href="https://www.facebook.com/votre-profil" target="_blank" class="social-icon">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook">
+          <span class="social-label">Facebook</span>
+        </a>
+        <a href="https://github.com/votre-profil" target="_blank" class="social-icon">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" alt="GitHub">
+          <span class="social-label">GitHub</span>
+        </a>
+        <a href="https://www.paypal.com/paypalme/votreprofil" target="_blank" class="social-icon">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/paypal.svg" alt="PayPal">
+          <span class="social-label">PayPal</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="card">
+      <div class="title">Éducation</div>
+      <div class="education-item">
+        <div class="education-title">Baccalauréat 1 – Série Littéraire</div>
+        <div class="education-details">Diplôme de fin d'études secondaires</div>
+        <div class="education-period">2022 – 2023</div>
+      </div>
+      <div class="education-item">
+        <div class="education-title">BTS Développement Informatique</div>
+        <div class="education-details">IMBT Rabat • Formation en cours</div>
+        <div class="education-period">2024 – Présent</div>
+      </div>
+    </div>
+
+    <!-- Langues -->
+    <div class="card">
+      <div class="title">Langues</div>
+      <div class="language-item">
+        <span class="language-name">Français</span>
+        <span class="language-level">A1</span>
+      </div>
+      <div class="language-item">
+        <span class="language-name">Anglais</span>
+        <span class="language-level">A1</span>
+      </div>
+    </div>
+
+    <!-- Design Tools -->
+    <div class="card">
+      <div class="title">Outils de Design</div>
+      <div class="tools-grid">
+        <div class="tool-item">
+          <img src="Canva.png" alt="Canva">
+          <span class="tool-label">Canva</span>
+        </div>
+        <div class="tool-item">
+          <img src="photoshop.png" alt="Photoshop">
+          <span class="tool-label">Photoshop</span>
+        </div>
+        <div class="tool-item">
+          <img src="Affinity.png" alt="Affinity">
+          <span class="tool-label">Affinity</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centres d'intérêts -->
+    <div class="card">
+      <div class="title">Centres d'intérêts</div>
+      <div class="tags">
+        <span class="tag">Jésus-Christ</span>
+        <span class="tag">Football</span>
+        <span class="tag">Photographie</span>
+        <span class="tag">Famille</span>
+        <span class="tag">Technologie</span>
+        <span class="tag">Design</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="right-column">
+    
+    <!-- Présentation -->
+    <div class="card">
+      <div class="title">Présentation</div>
+      <div class="presentation-text">
+        Étudiant passionné en <b>Développement Informatique</b> à l'IMBT Rabat, je combine 
+        créativité et rigueur technique pour concevoir des solutions innovantes. 
+        Mon parcours unique mêlant arts visuels et programmation me permet d'aborder 
+        les projets avec une perspective à la fois technique et artistique.<br><br>
+        
+        Spécialisé dans le développement web et les technologies modernes, 
+        je mets un point d'honneur à créer des expériences digitales élégantes, 
+        fonctionnelles et optimisées. Actuellement en recherche active de 
+        <b>stage ou alternance</b>, je souhaite contribuer à des projets ambitieux 
+        tout en continuant à développer mon expertise.
+      </div>
+    </div>
+
+    <!-- Expériences Professionnelles -->
+    <div class="card">
+      <div class="title">Expérience Professionnelle</div>
+      
+      <div class="experience-item">
+        <div class="experience-header">
+          <div class="experience-title">Photographe & Vidéographe</div>
+          <div class="experience-company">CEEV GABON • Production Multimédia</div>
+          <div class="experience-period">2021 – 2024</div>
+        </div>
+        <ul>
+          <li>Direction artistique et réalisation de projets photographiques</li>
+          <li>Création d'identités visuelles et supports promotionnels</li>
+          <li>Gestion complète de projets créatifs de A à Z</li>
+          <li>Réalisation d’affiches commerciales pour Nab Consulting.</li>
+
+
+        </ul>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div class="experience-title">Agent en Centre d'Appel</div>
+          <div class="experience-company">Service Client & Support</div>
+          <div class="experience-period">Septembre</div>
+        </div>
+        <ul>
+          <li>Vente de box internet (offres premium et standard) destinées aux professionnels. </li>
+          <li>Conseil, identification des besoins et proposition d’offres adaptées</li>
+          <li>Gestion d’appels sortants/entrants et suivi client.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Formation Actuelle -->
+    <div class="card">
+      <div class="title">Formation Actuelle</div>
+      <div class="experience-item">
+        <div class="experience-header">
+          <div class="experience-title">BTS Développement Informatique</div>
+          <div class="experience-company">IMBT Rabat • Spécialisation Full-Stack</div>
+          <div class="experience-period">2024 – Présent</div>
+        </div>
+       <ul>
+  <li>Développement Frontend (HTML5, CSS3, JavaScript)</li>
+  <li>Développement Backend (PHP, Java, architectures MVC)</li>
+  <li>Conception et gestion de bases de données (MySQL)</li>
+  <li>Développement d'applications web responsives</li>
+  <li>Développement d’applications bureautiques avec Visual Studio (Visual Basic .NET – VB.NET)</li>
+  <li>Maitrise du langage BASIC et notions avancées en programmation événementielle</li>
+  <li>Conception UML (Unified Modeling Language) et modélisation de systèmes</li>
+  <li>Méthodologies Agile et gestion de projet</li>
+</ul>
+      </div>
+    </div>
+
+    <!-- Compétences Techniques -->
+    <div class="card">
+      <div class="title">Stack Technique</div>
+      <div class="tools-grid">
+        <div class="tool-item">
+          <img src="html5.png" alt="HTML5">
+          <span class="tool-label">HTML5</span>
+        </div>
+        <div class="tool-item">
+          <img src="CSS.png" alt="CSS">
+          <span class="tool-label">CSS3</span>
+        </div>
+        <div class="tool-item">
+          <img src="PHP.png" alt="PHP">
+          <span class="tool-label">PHP</span>
+        </div>
+        <div class="tool-item">
+          <img src="Java.png" alt="Java">
+          <span class="tool-label">Java</span>
+        </div>
+        <div class="tool-item">
+          <img src="mysql.png" alt="MySQL">
+          <span class="tool-label">MySQL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outils de Développement -->
+    <div class="card">
+      <div class="title">Environnement de Développement</div>
+      <div class="tools-grid">
+        <div class="tool-item">
+          <img src="sublime.png" alt="Sublime Text">
+          <span class="tool-label">Sublime</span>
+        </div>
+        <div class="tool-item">
+          <img src="vscode.png" alt="VS Code">
+          <span class="tool-label">VS Code</span>
+        </div>
+        <div class="tool-item">
+          <img src="Visual_Studio.png" alt="Visual Studio">
+          <span class="tool-label">VStudio</span>
+        </div>
+        <div class="tool-item">
+          <img src="Eclispe.png" alt="Eclipse IDE">
+          <span class="tool-label">Eclipse</span>
+        </div>
+        <div class="tool-item">
+          <img src="xampp.png" alt="XAMPP">
+          <span class="tool-label">XAMPP</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  // Update these URLs with your actual social media profiles
+  const socialLinks = {
+    'Instagram': 'https://www.instagram.com/your-username',
+    'LinkedIn': 'https://www.linkedin.com/in/your-username',
+    'Facebook': 'https://www.facebook.com/your-username',
+    'GitHub': 'https://github.com/your-username',
+    'PayPal': 'https://www.paypal.com/paypalme/yourusername'
+  };
+
+  document.querySelectorAll('.social-icon').forEach(link => {
+    const socialLabel = link.querySelector('.social-label').textContent;
+    if (socialLinks[socialLabel]) {
+      link.href = socialLinks[socialLabel];
+    }
+  });
+  
+  // If local images don't load, show colored placeholders
+  document.querySelectorAll('img[src$=".png"]').forEach(img => {
+    img.addEventListener('error', function() {
+      const colors = {
+        'html5': '#E34F26', 'CSS': '#1572B6', 'PHP': '#777BB4',
+        'Java': '#007396', 'mysql': '#4479A1', 'sublime': '#FF9800',
+        'vscode': '#007ACC', 'Visual_Studio': '#5C2D91', 'Eclispe': '#2C2255',
+        'xampp': '#FB7A24', 'Canva': '#00C4CC', 'photoshop': '#31A8FF',
+        'Affinity': '#1B72BE'
+      };
+      
+      const altText = img.alt || '';
+      const toolName = altText.toLowerCase();
+      const color = Object.keys(colors).find(key => 
+        toolName.includes(key.toLowerCase()) || altText.includes(key)
+      ) ? colors[Object.keys(colors).find(key => 
+        toolName.includes(key.toLowerCase()) || altText.includes(key)
+      )] : '#667eea';
+      
+      img.style.display = 'none';
+      const placeholder = document.createElement('div');
+      placeholder.style.width = '35px';
+      placeholder.style.height = '35px';
+      placeholder.style.background = color;
+      placeholder.style.borderRadius = '8px';
+      placeholder.style.display = 'flex';
+      placeholder.style.alignItems = 'center';
+      placeholder.style.justifyContent = 'center';
+      placeholder.style.color = 'white';
+      placeholder.style.fontWeight = 'bold';
+      placeholder.style.fontSize = '14px';
+      
+      const firstLetter = altText.charAt(0) || '?';
+      placeholder.textContent = firstLetter.toUpperCase();
+      
+      img.parentNode.insertBefore(placeholder, img);
+    });
+  });
+</script>
+
+</body>
+</html>
